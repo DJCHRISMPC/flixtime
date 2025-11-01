@@ -1,0 +1,5 @@
+<?php require_once __DIR__.'/inc/db.php'; require_once __DIR__.'/inc/auth.php'; require_login_user(); include __DIR__.'/header.php';
+$uid = current_user_id(); $u=$pdo->prepare('SELECT id,name FROM users WHERE id=?'); $u->execute([$uid]); $user=$u->fetch(PDO::FETCH_ASSOC);
+if($_SERVER['REQUEST_METHOD']==='POST'){ $name = trim($_POST['name']??''); if($name){ $pdo->prepare('UPDATE users SET name=? WHERE id=?')->execute([$name,$uid]); header('Location:/account.php'); exit; } } ?>
+<h2>Editar nome</h2><form method="post" style="max-width:420px"><label>Novo nome (apelidos permitidos)</label><input name="name" value="<?php echo h($user['name']); ?>" required><br><br><button class="btn" type="submit">Salvar</button> <a class="btn secondary" href="/account.php">Cancelar</a></form>
+<?php include __DIR__.'/footer.php'; ?>

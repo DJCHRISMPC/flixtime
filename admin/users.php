@@ -1,0 +1,6 @@
+<?php require_once __DIR__.'/../inc/auth.php'; require_admin(); require_once __DIR__ . '/../inc/db.php'; include __DIR__.'/../header.php';
+$rows = $pdo->query('SELECT u.id,u.name,u.email,s.plan,s.status,s.start_date,s.end_date FROM users u LEFT JOIN subscriptions s ON s.user_id=u.id GROUP BY u.id ORDER BY u.id DESC')->fetchAll(PDO::FETCH_ASSOC);
+?>
+<h2>Usuários e Planos</h2><table class="table"><tr><th>ID</th><th>Nome</th><th>Email</th><th>Plano</th><th>Status</th><th>Início</th><th>Fim</th><th></th></tr>
+<?php foreach($rows as $r): ?><tr><td><?php echo (int)$r['id']; ?></td><td><?php echo h($r['name']); ?></td><td><?php echo h($r['email']); ?></td><td><?php echo h($r['plan'] ?? '-'); ?></td><td><?php echo h($r['status'] ?? 'vencido'); ?></td><td><?php echo h($r['start_date'] ?? '-'); ?></td><td><?php echo h($r['end_date'] ?? '-'); ?></td><td><a class="btn" href="/admin/user_edit.php?id=<?php echo (int)$r['id']; ?>">Gerenciar</a></td></tr><?php endforeach; ?>
+</table><?php include __DIR__.'/../footer.php'; ?>

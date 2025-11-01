@@ -1,0 +1,1 @@
+</main><footer class="footer container">© <span id="year"></span> Flix Time • preto/branco/vermelho.</footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>

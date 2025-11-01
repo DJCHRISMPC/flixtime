@@ -1,0 +1,12 @@
+# Flix Time (PHP + SQLite + Stripe) — versão com contas/planos/comentários
+- Logo PNG incluso e clicável para voltar à home.
+- Página inicial: destaques + catálogo famoso + reviews com estrelas.
+- Planos: Mensal, Trimestral, Semestral (mesmos recursos; muda duração). Mapeados para envs:
+  - STRIPE_PRICE_ID_MONTHLY
+  - STRIPE_PRICE_ID_QUARTERLY
+  - STRIPE_PRICE_ID_SEMESTER
+- Stripe Checkout: `create_checkout.php` (modo assinatura).
+- Usuário: registrar (nome, email, senha + confirmar), login, editar **apenas nome**.
+- Minha Conta: mostra plano atual + botão de **baixar app** + aviso de que plano não altera login.
+- Admin: painel com **usuários/planos ativos ou vencidos** e tela de gestão por usuário.
+- Comentários no código marcam pontos de mudança (ex.: webhook Stripe futuro).

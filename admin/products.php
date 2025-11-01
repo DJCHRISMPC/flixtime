@@ -1,0 +1,6 @@
+<?php require_once __DIR__.'/../inc/auth.php'; require_admin(); require_once __DIR__.'/../inc/db.php'; include __DIR__.'/../header.php';
+$rows=$pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC); ?>
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Produtos</h2><a class="btn" href="/admin/product_edit.php">Novo produto</a></div>
+<table class="table"><tr><th>ID</th><th>Nome</th><th>Preço</th><th>Ativo</th><th></th></tr>
+<?php foreach($rows as $r): ?><tr><td><?php echo (int)$r['id']; ?></td><td><?php echo h($r['name']); ?></td><td><?php echo money($r['price']); ?></td><td><?php echo $r['active']?'Sim':'Não'; ?></td><td><a class="btn" href="/admin/product_edit.php?id=<?php echo (int)$r['id']; ?>">Editar</a> <a class="btn secondary" href="/admin/product_edit.php?delete=1&id=<?php echo (int)$r['id']; ?>" onclick="return confirm('Excluir este produto?')">Excluir</a></td></tr><?php endforeach; ?>
+</table><?php include __DIR__.'/../footer.php'; ?>

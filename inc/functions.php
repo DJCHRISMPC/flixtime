@@ -1,0 +1,1 @@
+<?php function h($s){return htmlspecialchars($s??'',ENT_QUOTES,'UTF-8');} function money($v){return 'R$ '.number_format((float)$v,2,',','.');} function stars($n){return str_repeat('★',$n).str_repeat('☆',5-$n);} ?>
